@@ -1,0 +1,24 @@
+{
+  "name": "@bug-time-machine/cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local replay CLI for Bug Time Machine",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "bin": {
+    "btm": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "start": "tsx src/index.ts",
+    "build": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@bug-time-machine/contracts": "1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30"
+  }
+}

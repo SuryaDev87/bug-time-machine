@@ -13,6 +13,7 @@
     "dev:dashboard": "npm run dev --workspace=apps/dashboard",
     "dev:api": "npm run dev --workspace=apps/api",
     "dev:demo": "npm run dev --workspace=apps/demo-api",
+    "dev:cli": "npm run start --workspace=apps/cli --",
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present"
   },

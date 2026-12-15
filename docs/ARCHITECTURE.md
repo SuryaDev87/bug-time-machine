@@ -162,16 +162,18 @@ Captured requests are untrusted input. Replay must default to local destinations
 Implemented:
 
 - Express demo API.
-- Initial Express capture SDK.
+- Express capture SDK with request/response redaction and header allowlist.
 - Shared event contract.
-- Local ingestion API.
-- Initial request/response redaction.
+- Local ingestion API with event validation, duplicate handling and in-memory storage.
+- SDK-to-ingestion delivery.
+- Next.js dashboard (event list with filters and event detail page).
+- CLI replay (list, show, replay against localhost, safe target checks, replay comparison).
+- Automated tests for the SDK, ingestion API and CLI replay rules.
 
 Planned:
 
-- Production-grade validation and authentication.
-- AWS persistent storage.
-- Next.js dashboard.
-- CLI replay.
-- Replay comparison.
+- Production-grade authentication, rate limiting and retention.
+- AWS persistent storage (DynamoDB, S3) and infrastructure definitions.
 - Deployment and monitoring.
+
+See each workspace README for start commands and current limitations.

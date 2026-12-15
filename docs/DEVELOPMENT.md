@@ -81,9 +81,10 @@ The endpoint intentionally returns HTTP 500.
 | `npm install` | Install dependencies |
 | `npm run dev:api` | Start ingestion API |
 | `npm run dev:demo` | Start demo application |
-| `npm run dev:dashboard` | Start dashboard when configured |
+| `npm run dev:dashboard` | Start the Next.js dashboard at `http://localhost:3000` |
+| `npm run dev:cli -- <command>` | Run the CLI (`list`, `show`, `replay`) |
 | `npm run build` | Build configured workspaces |
-| `npm test` | Run configured workspace tests |
+| `npm test` | Run SDK, API and CLI tests |
 
 ## 8. Development Guidelines
 

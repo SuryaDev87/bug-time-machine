@@ -8,7 +8,7 @@ This roadmap separates implemented functionality from planned work.
 
 ## Phase 1 — Foundation
 
-**Status: In progress**
+**Status: Done**
 
 - [x] Initialize monorepo using npm workspaces.
 - [x] Create shared TypeScript event contract.
@@ -17,33 +17,33 @@ This roadmap separates implemented functionality from planned work.
 - [x] Create demo payment API.
 - [x] Create ingestion API.
 - [x] Verify local SDK capture and redaction.
-- [ ] Verify SDK-to-ingestion end-to-end delivery.
-- [ ] Add automated tests for event capture and validation.
+- [x] Verify SDK-to-ingestion end-to-end delivery.
+- [x] Add automated tests for event capture and validation.
 
 ## Phase 2 — Error Dashboard
 
-**Status: Planned / In progress**
+**Status: Done**
 
-- [ ] Build dashboard layout.
-- [ ] Display captured error events.
-- [ ] Show error details and timestamps.
-- [ ] Display request and response information.
-- [ ] Add search and filtering.
-- [ ] Add service and environment filters.
-- [ ] Add event detail page.
-- [ ] Add replay action.
+- [x] Build dashboard layout.
+- [x] Display captured error events.
+- [x] Show error details and timestamps.
+- [x] Display request and response information.
+- [x] Add search and filtering.
+- [x] Add service and environment filters.
+- [x] Add event detail page.
+- [x] Add replay action (shows the CLI replay command to copy).
 
 ## Phase 3 — Local Replay CLI
 
-**Status: Planned**
+**Status: Done**
 
-- [ ] Build CLI package.
-- [ ] Fetch an event by error ID.
-- [ ] Reconstruct the original HTTP request.
-- [ ] Replay requests against localhost.
-- [ ] Display response status, headers, and body.
-- [ ] Add explicit confirmation for external destinations.
-- [ ] Add replay comparison between original and current responses.
+- [x] Build CLI package.
+- [x] Fetch an event by error ID.
+- [x] Reconstruct the original HTTP request.
+- [x] Replay requests against localhost.
+- [x] Display response status, headers, and body.
+- [x] Add explicit confirmation for external destinations.
+- [x] Add replay comparison between original and current responses.
 
 ## Phase 4 — AWS Infrastructure
 
@@ -72,12 +72,12 @@ Tasks:
 
 **Status: Planned / ongoing**
 
-- [ ] Improve recursive payload sanitization.
-- [ ] Add payload size and depth limits.
-- [ ] Validate incoming event schemas.
+- [x] Improve recursive payload sanitization.
+- [x] Add payload size and depth limits.
+- [x] Validate incoming event schemas.
 - [ ] Add API authentication.
 - [ ] Add rate limiting.
-- [ ] Prevent replay against unintended external hosts.
+- [x] Prevent replay against unintended external hosts.
 - [ ] Add retention and deletion policies.
 - [ ] Add automated security tests.
 - [ ] Improve error handling and observability.

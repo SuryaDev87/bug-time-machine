@@ -180,24 +180,55 @@ Example JSON:
 }
 ```
 
-The endpoint intentionally returns HTTP 500 to demonstrate error capture.
+The endpoint intentionally returns HTTP 500 to demonstrate error capture. The SDK redacts `cardToken` and sends the event to the ingestion API.
+
+### Run the Dashboard
+
+Open a third terminal:
+
+```bash
+npm run dev:dashboard
+```
+
+The dashboard runs at `http://localhost:3000`. It reads events from the ingestion API (`NEXT_PUBLIC_API_URL`, default `http://localhost:4001`). See `apps/dashboard/README.md` for details.
+
+### Replay an Event with the CLI
+
+After a failure is captured, list events and replay one against a local server:
+
+```bash
+npm run dev:cli -- list
+npm run dev:cli -- show <errorId>
+npm run dev:cli -- replay <errorId> --target http://localhost:4000
+```
+
+Replay compares the original and new responses and prints a verdict (`REPRODUCED`, `PARTIAL`, or `NOT-REPRODUCED`). Non-localhost targets need `--allow-external` and an interactive confirmation. See `apps/cli/README.md` for details.
+
+### Run Tests
+
+```bash
+npm test
+```
 
 ## Development Status
 
 | Component | Status |
 |---|---|
 | Monorepo workspace | Implemented |
-| Shared event contract | Initial implementation |
+| Shared event contract | Implemented |
 | Demo payment API | Working |
-| Express capture SDK | Initial implementation |
-| Sensitive-data redaction | Initial implementation |
-| Local ingestion API | Working |
-| SDK-to-ingestion integration | In progress |
-| Next.js dashboard | Planned |
-| CLI replay | Planned |
+| Express capture SDK | Working |
+| Sensitive-data redaction | Working (initial rules) |
+| Local ingestion API | Working (in-memory storage) |
+| SDK-to-ingestion integration | Working and tested |
+| Next.js dashboard | Working (list, filters, detail page) |
+| CLI replay | Working (list, show, replay, comparison) |
+| Automated tests | Working (SDK, API, CLI) |
 | AWS DynamoDB integration | Planned |
 | AWS S3 integration | Planned |
-| Replay comparison | Planned |
+| AWS infrastructure | Planned |
+
+Per-component notes and start commands are in `apps/api/README.md`, `apps/dashboard/README.md`, `apps/cli/README.md` and `packages/express-sdk/README.md`.
 
 ## Security
 

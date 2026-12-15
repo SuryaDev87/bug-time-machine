@@ -1,4 +1,3 @@
-
 {
   "name": "@bug-time-machine/api",
   "version": "1.0.0",
@@ -6,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "tsc --noEmit"
+    "build": "tsc --noEmit",
+    "test": "node --import tsx --test test/api.test.ts"
   },
   "dependencies": {
     "@bug-time-machine/contracts": "1.0.0",

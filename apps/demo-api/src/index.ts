@@ -2,16 +2,16 @@ import express from "express";
 import { bugTimeMachine } from "@bug-time-machine/express-sdk";
 
 const app = express();
-const PORT = 4000;
+const PORT = Number(process.env.DEMO_API_PORT) || 4000;
 
 app.use(express.json());
 
 app.use(
   bugTimeMachine({
-    service: "demo-payment-api",
-    environment: "development",
-    ingestionUrl: "http://localhost:4001",
-
+    service: process.env.BUG_TIME_MACHINE_SERVICE ?? "demo-payment-api",
+    environment: process.env.BUG_TIME_MACHINE_ENVIRONMENT ?? "development",
+    ingestionUrl:
+      process.env.BUG_TIME_MACHINE_INGESTION_URL ?? "http://localhost:4001",
 
     onError: (event) => {
       console.log("\n========== BUG TIME MACHINE ==========");
