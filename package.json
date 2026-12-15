@@ -9,7 +9,8 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run dev --workspace=apps/api",
+    "start": "node scripts/dev.mjs",
+    "dev": "node scripts/dev.mjs",
     "dev:dashboard": "npm run dev --workspace=apps/dashboard",
     "dev:api": "npm run dev --workspace=apps/api",
     "dev:demo": "npm run dev --workspace=apps/demo-api",

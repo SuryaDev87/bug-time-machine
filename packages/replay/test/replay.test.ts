@@ -7,7 +7,7 @@ import {
   compareResponses,
   isLocalHost,
   parseTarget,
-} from "../src/replay.js";
+} from "../src/index.js";
 
 function sampleEvent(overrides: Partial<ErrorEvent> = {}): ErrorEvent {
   return {

@@ -1,5 +1,5 @@
-// Replay building blocks: target safety checks, request rebuild and response comparison.
-// Start the CLI with: npm run start --workspace=apps/cli -- replay <errorId> --target <url>
+// Shared replay logic used by the dashboard and the CLI.
+// It checks the target, rebuilds the captured request and compares responses.
 import type { ErrorEvent } from "@bug-time-machine/contracts";
 
 export class ReplayTargetError extends Error {

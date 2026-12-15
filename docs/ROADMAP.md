@@ -31,7 +31,7 @@ This roadmap separates implemented functionality from planned work.
 - [x] Add search and filtering.
 - [x] Add service and environment filters.
 - [x] Add event detail page.
-- [x] Add replay action (shows the CLI replay command to copy).
+- [x] Add replay action (one-click local replay, plus the CLI replay command to copy).
 
 ## Phase 3 — Local Replay CLI
 

@@ -29,25 +29,21 @@ The project uses npm workspaces.
 
 ## 4. Run Services
 
-Start the ingestion API:
+Start all services with one command:
+
+```bash
+npm start
+```
+
+This runs the ingestion API (`http://localhost:4001`), the demo API (`http://localhost:4000`) and the dashboard (`http://localhost:3000`). The launcher is `scripts/dev.mjs`. Press `Ctrl+C` to stop all of them.
+
+You can also start one service at a time:
 
 ```bash
 npm run dev:api
-```
-
-Default address:
-
-`http://localhost:4001`
-
-Start the demo API in another terminal:
-
-```bash
 npm run dev:demo
+npm run dev:dashboard
 ```
-
-Default address:
-
-`http://localhost:4000`
 
 ## 5. Test Health Endpoints
 
@@ -79,7 +75,8 @@ The endpoint intentionally returns HTTP 500.
 | Command | Purpose |
 |---|---|
 | `npm install` | Install dependencies |
-| `npm run dev:api` | Start ingestion API |
+| `npm start` | Start API, demo API and dashboard together |
+| `npm run dev:api` | Start ingestion API only |
 | `npm run dev:demo` | Start demo application |
 | `npm run dev:dashboard` | Start the Next.js dashboard at `http://localhost:3000` |
 | `npm run dev:cli -- <command>` | Run the CLI (`list`, `show`, `replay`) |

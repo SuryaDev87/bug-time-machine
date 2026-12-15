@@ -92,11 +92,11 @@ Planned responsibilities:
 - Display request and response context.
 - Provide access to replay functionality.
 
-### 3.5 CLI Replay Engine
+### 3.5 CLI Replay Engine and Shared Replay Logic
 
-Location: `apps/cli`
+Locations: `apps/cli` and `packages/replay`
 
-Planned responsibilities:
+Responsibilities:
 
 - Retrieve a captured error event.
 - Reconstruct an HTTP request.
@@ -104,7 +104,7 @@ Planned responsibilities:
 - Compare original and replay responses.
 - Generate a reproduction report.
 
-Replay must be restricted to explicitly allowed destinations.
+`packages/replay` holds the target checks, request rebuild and comparison so the CLI and the dashboard replay route use the same rules. Replay is restricted to explicitly allowed destinations. The dashboard only allows localhost; the CLI adds an explicit confirmation flow for external hosts.
 
 ## 4. Planned AWS Architecture
 

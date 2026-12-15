@@ -43,3 +43,6 @@ storage/
 
 # Testing
 .nyc_output/
+
+# Next.js generated agent notes
+apps/dashboard/AGENTS.md

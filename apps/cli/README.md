@@ -5,8 +5,10 @@ A small command line tool to inspect captured events and replay a failed request
 ## What is here right now
 
 - `src/index.ts` – The CLI commands (`list`, `show`, `replay`).
-- `src/replay.ts` – Rebuilds the HTTP request from an event, checks the target, and compares the replay response with the original failure.
-- `test/replay.test.ts` – Tests for target validation, safe request building and comparison verdicts.
+
+The replay logic (target checks, request rebuild and comparison) lives in `packages/replay`, so the CLI and the dashboard use the same rules. Tests for it are in `packages/replay/test/replay.test.ts`.
+
+The dashboard has a **Replay now** button for localhost targets, so the CLI is optional. Use the CLI for listing, showing full events, scripts, or replaying to other hosts.
 
 Replay is defensive by design:
 
@@ -19,12 +21,7 @@ Replay is defensive by design:
 
 ## How to start it
 
-From the repository root, start the API and the demo API first:
-
-```bash
-npm run dev:api
-npm run dev:demo
-```
+From the repository root, start the services first with `npm start` (one command for API, demo API and dashboard).
 
 Then use the CLI:
 
@@ -44,6 +41,6 @@ You can point at a different ingestion API with `--api <url>` or `BUG_TIME_MACHI
 ## How to test it
 
 ```bash
-npm test --workspace=apps/cli
 npm run build --workspace=apps/cli
+npm test --workspace=packages/replay
 ```

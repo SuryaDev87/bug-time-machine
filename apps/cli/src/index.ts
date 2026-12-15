@@ -10,7 +10,7 @@ import {
   compareResponses,
   isLocalHost,
   parseTarget,
-} from "./replay.js";
+} from "@bug-time-machine/replay";
 
 const USAGE = `Bug Time Machine CLI
 

@@ -1,7 +1,7 @@
 // Event detail page: request and response context plus the CLI replay command.
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import CopyButton from "../../../components/CopyButton";
+import ReplayPanel from "../../../components/ReplayPanel";
 import { getEvent } from "../../../lib/api";
 
 export const dynamic = "force-dynamic";
@@ -80,11 +80,11 @@ export default async function EventDetailPage({
             <dd className="mono">{event.request.url}</dd>
           </div>
         </dl>
-        <h2 style={{ marginTop: 16 }}>Headers</h2>
+        <h2 className="section-gap">Headers</h2>
         <pre>{renderJson(event.request.headers)}</pre>
-        <h2 style={{ marginTop: 16 }}>Query</h2>
+        <h2 className="section-gap">Query</h2>
         <pre>{renderJson(event.request.query)}</pre>
-        <h2 style={{ marginTop: 16 }}>Body</h2>
+        <h2 className="section-gap">Body</h2>
         <pre>{renderJson(event.request.body)}</pre>
       </section>
 
@@ -96,22 +96,11 @@ export default async function EventDetailPage({
             <dd>{event.response.statusCode}</dd>
           </div>
         </dl>
-        <h2 style={{ marginTop: 16 }}>Body</h2>
+        <h2 className="section-gap">Body</h2>
         <pre>{renderJson(event.response.body)}</pre>
       </section>
 
-      <section className="panel">
-        <h2>Replay locally</h2>
-        <p className="muted" style={{ marginTop: 0 }}>
-          Send this request again to a local server and compare the response
-          with the original failure. Change the target URL to your local API
-          address.
-        </p>
-        <div className="replay-command">
-          <pre>{replayCommand}</pre>
-          <CopyButton text={replayCommand} />
-        </div>
-      </section>
+      <ReplayPanel eventId={event.errorId} cliCommand={replayCommand} />
     </>
   );
 }

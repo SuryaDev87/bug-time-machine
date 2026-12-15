@@ -12,11 +12,11 @@
   "scripts": {
     "dev": "tsx src/index.ts",
     "start": "tsx src/index.ts",
-    "build": "tsc --noEmit",
-    "test": "node --import tsx --test test/*.test.ts"
+    "build": "tsc --noEmit"
   },
   "dependencies": {
-    "@bug-time-machine/contracts": "1.0.0"
+    "@bug-time-machine/contracts": "1.0.0",
+    "@bug-time-machine/replay": "1.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.15.30"

@@ -1,6 +1,7 @@
 // Event list page with service, environment and text filters.
 // Start the dashboard with: npm run dev:dashboard (http://localhost:3000)
 import Link from "next/link";
+import CopyButton from "../components/CopyButton";
 import { getEvents } from "../lib/api";
 
 export const dynamic = "force-dynamic";
@@ -10,6 +11,12 @@ type SearchParams = Promise<{
   environment?: string;
   q?: string;
 }>;
+
+const CURL_EXAMPLE = `curl -X POST http://localhost:4000/api/payment \\
+  -H "Content-Type: application/json" \\
+  -d '{"amount":4999,"currency":"INR","cardToken":"test_secret_token"}'`;
+
+const REPLAY_EXAMPLE = `npm run dev:cli -- replay <errorId> --target http://localhost:4000`;
 
 function statusClass(statusCode: number): string {
   if (statusCode >= 500) return "status-5xx";
@@ -43,16 +50,95 @@ export default async function HomePage({
     })
     .sort((a, b) => b.timestamp.localeCompare(a.timestamp));
 
+  const serverErrors = events.filter((e) => e.response.statusCode >= 500).length;
+  const clientErrors = events.filter(
+    (e) => e.response.statusCode >= 400 && e.response.statusCode < 500,
+  ).length;
+
   return (
     <>
       <h1>Captured errors</h1>
       <p className="page-intro">
-        {events.length} captured event{events.length === 1 ? "" : "s"}
-        {filtered.length !== events.length
-          ? `, ${filtered.length} shown`
-          : ""}
-        .
+        Failed API requests that Bug Time Machine saved, with secrets hidden.
       </p>
+
+      <div className="stats">
+        <div className="stat">
+          <div className="stat-label">Total events</div>
+          <div className="stat-value">{events.length}</div>
+          <div className="stat-note">All captured failures</div>
+        </div>
+        <div className="stat stat-danger">
+          <div className="stat-label">Server errors</div>
+          <div className="stat-value">{serverErrors}</div>
+          <div className="stat-note">Status 500 and above</div>
+        </div>
+        <div className="stat stat-warning">
+          <div className="stat-label">Client errors</div>
+          <div className="stat-value">{clientErrors}</div>
+          <div className="stat-note">Status 400 to 499</div>
+        </div>
+        <div className="stat">
+          <div className="stat-label">Services</div>
+          <div className="stat-value">{services.length}</div>
+          <div className="stat-note">Apps sending events</div>
+        </div>
+      </div>
+
+      <details className="panel howto" open={events.length === 0}>
+        <summary>How to use this dashboard</summary>
+        <div className="howto-body">
+          <div className="step">
+            <span className="step-number">1</span>
+            <div>
+              <h3>Send a request that fails</h3>
+              <p>
+                Start the demo API with <code>npm start</code> from the project
+                root. Then send a request to an endpoint that returns an error.
+                This one always returns HTTP 500:
+              </p>
+              <div className="copy-row">
+                <pre>{CURL_EXAMPLE}</pre>
+                <CopyButton text={CURL_EXAMPLE} label="Copy request" />
+              </div>
+            </div>
+          </div>
+
+          <div className="step">
+            <span className="step-number">2</span>
+            <div>
+              <h3>Open the captured event</h3>
+              <p>
+                Refresh this page and click an event. You can see the request,
+                the response and the error. Secrets like{" "}
+                <code>cardToken</code> show as <code>[REDACTED]</code>.
+              </p>
+            </div>
+          </div>
+
+          <div className="step">
+            <span className="step-number">3</span>
+            <div>
+              <h3>Replay it and compare</h3>
+              <p>
+                On the event page, press <strong>Replay now</strong> to send the
+                same request to your local server (default{" "}
+                <code>http://localhost:4000</code>). The dashboard compares the
+                new response with the original one and shows a verdict:
+                REPRODUCED, PARTIAL or NOT-REPRODUCED.
+              </p>
+              <p>
+                You can also use the CLI for more options, such as filters and
+                external targets:
+              </p>
+              <div className="copy-row">
+                <pre>{REPLAY_EXAMPLE}</pre>
+                <CopyButton text={REPLAY_EXAMPLE} label="Copy command" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
 
       <form className="panel filters" method="get">
         <label className="field">
@@ -100,8 +186,7 @@ export default async function HomePage({
           <div className="empty">
             {events.length === 0 ? (
               <>
-                No events captured yet. Send a failing request to the demo API
-                to create one.
+                No events captured yet. Follow step 1 above to create one.
               </>
             ) : (
               <>No events match the current filters.</>

@@ -122,79 +122,44 @@ git clone https://github.com/SuryaDev87/bug-time-machine.git
 cd bug-time-machine
 ```
 
-Install dependencies:
+### Quick Start
+
+Install dependencies and start everything with one command:
 
 ```bash
 npm install
+npm start
 ```
 
-### Run the Demo API
+Then open `http://localhost:3000` in your browser.
 
-```bash
-npm run dev:demo
-```
+`npm start` runs three services and prints their addresses:
 
-The demo API runs at:
+- Dashboard: `http://localhost:3000`
+- Demo API: `http://localhost:4000`
+- Ingestion API: `http://localhost:4001`
 
-`http://localhost:4000`
-
-### Run the Ingestion API
-
-Open another terminal:
-
-```bash
-npm run dev:api
-```
-
-The ingestion API runs at:
-
-`http://localhost:4001`
-
-### Health Checks
-
-Demo API:
-
-```bash
-curl http://localhost:4000/health
-```
-
-Ingestion API:
-
-```bash
-curl http://localhost:4001/health
-```
+Press `Ctrl+C` to stop all of them.
 
 ### Trigger a Demo Failure
 
-Send a POST request to:
-
-`http://localhost:4000/api/payment`
-
-Example JSON:
-
-```json
-{
-  "amount": 4999,
-  "currency": "INR",
-  "cardToken": "test_secret_token"
-}
-```
-
-The endpoint intentionally returns HTTP 500 to demonstrate error capture. The SDK redacts `cardToken` and sends the event to the ingestion API.
-
-### Run the Dashboard
-
-Open a third terminal:
+The demo API has one endpoint that fails on purpose. Send a POST request:
 
 ```bash
-npm run dev:dashboard
+curl -X POST http://localhost:4000/api/payment \
+  -H "Content-Type: application/json" \
+  -d '{"amount":4999,"currency":"INR","cardToken":"test_secret_token"}'
 ```
 
-The dashboard runs at `http://localhost:3000`. It reads events from the ingestion API (`NEXT_PUBLIC_API_URL`, default `http://localhost:4001`). See `apps/dashboard/README.md` for details.
+The response is HTTP 500. The SDK hides `cardToken` and saves the event. Refresh the dashboard to see it.
 
-### Replay an Event with the CLI
+The demo API also works from any REST client or a browser extension. The endpoint is `POST http://localhost:4000/api/payment` with the JSON body above.
 
-After a failure is captured, list events and replay one against a local server:
+### Replay an Event
+
+The easy way: open an event in the dashboard and press **Replay now**. The dashboard sends the request again to a local server (default `http://localhost:4000`) and shows the verdict: `REPRODUCED`, `PARTIAL`, or `NOT-REPRODUCED`.
+
+The dashboard only replays to localhost. For more control, use the CLI:
 
 ```bash
 npm run dev:cli -- list
@@ -202,7 +167,19 @@ npm run dev:cli -- show <errorId>
 npm run dev:cli -- replay <errorId> --target http://localhost:4000
 ```
 
-Replay compares the original and new responses and prints a verdict (`REPRODUCED`, `PARTIAL`, or `NOT-REPRODUCED`). Non-localhost targets need `--allow-external` and an interactive confirmation. See `apps/cli/README.md` for details.
+Non-localhost CLI targets need `--allow-external` and an interactive confirmation. See `apps/cli/README.md` for details.
+
+### Run Services Separately (optional)
+
+You can still start each part on its own in different terminals:
+
+```bash
+npm run dev:api
+npm run dev:demo
+npm run dev:dashboard
+```
+
+Health checks: `http://localhost:4000/health` and `http://localhost:4001/health`.
 
 ### Run Tests
 
@@ -221,14 +198,14 @@ npm test
 | Sensitive-data redaction | Working (initial rules) |
 | Local ingestion API | Working (in-memory storage) |
 | SDK-to-ingestion integration | Working and tested |
-| Next.js dashboard | Working (list, filters, detail page) |
+| Next.js dashboard | Working (list, filters, detail page, one-click replay) |
 | CLI replay | Working (list, show, replay, comparison) |
-| Automated tests | Working (SDK, API, CLI) |
+| Automated tests | Working (SDK, API, replay, CLI) |
 | AWS DynamoDB integration | Planned |
 | AWS S3 integration | Planned |
 | AWS infrastructure | Planned |
 
-Per-component notes and start commands are in `apps/api/README.md`, `apps/dashboard/README.md`, `apps/cli/README.md` and `packages/express-sdk/README.md`.
+Per-component notes and start commands are in `apps/api/README.md`, `apps/dashboard/README.md`, `apps/cli/README.md`, `packages/express-sdk/README.md` and `packages/replay/README.md`.
 
 ## Security
 
